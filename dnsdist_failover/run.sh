@@ -35,6 +35,9 @@ CHECK='maxCheckFailures=3, rise=2, mustResolve=true, sockets=16'
     echo 'setRandomizedIdsOverUDP(true)'
     echo 'setRandomizedOutgoingSockets(true)'
     echo 'setServFailWhenNoServer(true)'
+    # dnsdist counts up to 10000 queued TCP connections as possible file
+    # descriptors and warns against the container limit of 1024. A home needs few.
+    echo 'setMaxTCPQueuedConnections(100)'
 
     echo "newServer({address=\"$primary:53\", name=\"primary\", pool=\"primary\", useClientSubnet=true, $CHECK})"
     for ip in $fallback; do
