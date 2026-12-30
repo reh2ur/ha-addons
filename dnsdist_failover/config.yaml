@@ -1,6 +1,6 @@
 name: DNS Failover (dnsdist)
 slug: dnsdist_failover
-version: "1.0.0"
+version: "1.0.1"
 description: Leitet DNS an Pi-hole weiter und weicht bei Ausfall auf öffentliche Server aus.
 url: https://github.com/reh2ur/ha-addons
 arch:
